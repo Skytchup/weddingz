@@ -35,7 +35,13 @@ test('programme shows only the three 29 January events at Marigold and no day-on
   assert(!source.includes('"day1"'));
 });
 test('venue and gift pages remain Marathi; payment details and same-origin API stay available',()=>{
-  assert(render('venue').html.includes('Marigold'));
+  const venueHtml = render('venue').html;
+  assert(venueHtml.includes('Marigold'));
+  assert.equal((venueHtml.match(/class="venue-location"/g)||[]).length, 1);
+  assert(!venueHtml.includes('class="compact-info"'));
+  assert(!venueHtml.includes('२८'));
+  assert(!source.includes('"en":{"eventVenue"'));
+
   assert(render('gifts').html.includes('data-gift-language="mr"'));
   for(const detail of ['08251610007531','HDFC0000825','FR76 1313','97721021'])assert(source.includes(detail));
   const giftSource=fs.readFileSync('marathi-dist/gifts.js','utf8');

@@ -35,6 +35,30 @@ replaceOnce('28 — 29 · 01 · 2027', '२९ · ०१ · २०२७');
 replaceOnce('Marigold website ↗', 'Marigold संकेतस्थळ ↗');
 replaceOnce('["venue","programme","menu","gifts"].filter(k=>lang!=="mr"||k!=="menu")', '["venue","programme","gifts"]');
 replaceOnce('\'<div class="schedule-day"><h2>\'+t("day1")+\'</h2>\'+events([["11:00–14:00","haldi","haldiDesc","windmill"],["16:30–19:00","mehendi","mehendiDesc","marigold"],["19:00 →","sangeet","sangeetDesc","marigold"]])+\'</div><div class="schedule-day"><h2>\'', '\'<div class="schedule-day"><h2>\'');
+// The 29th-only invitation has just one venue: Marigold. Do not show Windmill / 28th details.
+const venuePage = app.indexOf('if(page==="venue")body=');
+const windmillSection = app.indexOf('<section class="venue-location"><h3>', venuePage);
+const marigoldSection = app.indexOf('<section class="venue-location"><h3>', windmillSection + 1);
+if (venuePage < 0 || windmillSection < 0 || marigoldSection < 0 ||
+    !app.slice(windmillSection, marigoldSection).includes('t("windmillName")') ||
+    !app.slice(marigoldSection, marigoldSection + 120).includes('t("marigoldName")')) {
+  throw new Error('Cannot isolate Marigold venue for the Marathi-only site');
+}
+app = app.slice(0, windmillSection) + app.slice(marigoldSection);
+
+// Retain only Marathi location text in the generated JavaScript.
+const venueTextStart = app.indexOf('const VENUE_I18N=');
+const venueTextEnd = app.indexOf(';for(const locale of Object.keys(VENUE_I18N))', venueTextStart);
+if (venueTextStart < 0 || venueTextEnd < 0) throw new Error('Missing venue translations');
+const venueData = JSON.parse(app.slice(venueTextStart + 'const VENUE_I18N='.length, venueTextEnd));
+const mrVenue = {
+  ...venueData.mr,
+  venueLocations: 'विवाहस्थळ',
+  marigoldIntro: 'सर्व विवाहविधी आणि पाहुण्यांचे जेवण येथे होईल.'
+};
+for (const key of ['windmillName', 'windmillIntro', 'windmillAddress']) delete mrVenue[key];
+app = app.slice(0, venueTextStart) + 'const VENUE_I18N=' + JSON.stringify({mr: mrVenue}) + app.slice(venueTextEnd);
+
 const menuStart = app.indexOf('if(page==="menu")body='), menuEnd = app.indexOf('if(page==="gifts")body=', menuStart);
 if (menuStart < 0 || menuEnd < 0) throw new Error('Missing menu content boundary');
 app = app.slice(0, menuStart) + app.slice(menuEnd);
