@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a smartphone with useful local apps">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a65a51"/><stop offset=".58" stop-color="#8c3844"/><stop offset="1" stop-color="#553f47"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e7c798"/><stop offset="1" stop-color="#b98e5a"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#3b1c28" flood-opacity=".22"/></filter></defs>
+<rect width="1400" height="560" fill="url(#bg)"/>
+<circle cx="160" cy="80" r="360" fill="none" stroke="#edceaa" stroke-width="1.5" opacity=".33"/><circle cx="215" cy="116" r="340" fill="none" stroke="#edceaa" stroke-width="1.5" opacity=".25"/>
+<path d="M0 405Q340 240 630 450T1400 315" fill="none" stroke="#f2d8b5" stroke-width="3" stroke-dasharray="6 20" opacity=".28"/>
+<circle cx="1010" cy="285" r="310" fill="#d49c79" opacity=".13"/><circle cx="1010" cy="285" r="250" fill="none" stroke="#e4b982" stroke-width="2" opacity=".35"/>
+<g transform="translate(805 -20) rotate(10 240 300)" filter="url(#shadow)">
+  <rect x="82" y="-40" width="374" height="650" rx="55" fill="#372e33" stroke="#d6ae76" stroke-width="8"/>
+  <rect x="104" y="-15" width="330" height="605" rx="35" fill="#fbf1df"/>
+  <rect x="220" y="-11" width="98" height="13" rx="7" fill="#372e33"/>
+  <g transform="translate(130 90)">
+   <rect x="0" y="0" width="115" height="115" rx="25" fill="#a75a51"/><path d="M58 18c-25 0-43 19-43 42 0 33 43 63 43 63s43-30 43-63c0-23-18-42-43-42z" transform="translate(0 -10) scale(.9)" fill="none" stroke="#f9e8ca" stroke-width="8"/><circle cx="52" cy="42" r="13" fill="#f9e8ca"/>
+   <rect x="155" y="0" width="115" height="115" rx="25" fill="#c39664"/><path d="M176 58h75M184 41h60M187 78h56" stroke="#fff8e9" stroke-width="9" stroke-linecap="round"/>
+   <rect x="0" y="157" width="115" height="115" rx="25" fill="#6d817c"/><path d="M21 219Q60 176 96 219L76 237 57 219 40 237z" fill="none" stroke="#fff7e7" stroke-width="9"/>
+   <rect x="155" y="157" width="115" height="115" rx="25" fill="#9a737e"/><path d="M178 174h73v50h-34l-15 17v-17h-24z" fill="none" stroke="#fff8eb" stroke-width="8" stroke-linejoin="round"/>
+   <rect x="0" y="314" width="270" height="92" rx="21" fill="#ead5b9"/><circle cx="57" cy="360" r="21" fill="#b68c5b"/><path d="M97 348h139M97 372h107" stroke="#c4a57f" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</g>
+<g fill="#e6bc82" opacity=".7"><circle cx="450" cy="90" r="6"/><circle cx="595" cy="135" r="3"/><circle cx="690" cy="430" r="6"/><circle cx="240" cy="310" r="4"/></g>
+</svg>

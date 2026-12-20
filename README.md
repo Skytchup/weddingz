@@ -8,6 +8,7 @@ A multilingual (English, French, Marathi), mobile-friendly static wedding websit
 - `programme.html`: two-day ceremony schedule
 - `menu.html`: food information (menu pending)
 - `gifts.html`: a Japan honeymoon gift gallery with private contribution messages and shared progress
+- `apps.html`: EN/FR-only local-app guide sourced from the supplied Pune wedding travel toolkit (20 apps; excluding the Exploring Pune and Good to Know sections)
 
 ## Run locally
 The other pages are static. The Gifts page needs its API to show current totals and record contributions; it deliberately disables gift selection if shared storage is unavailable.

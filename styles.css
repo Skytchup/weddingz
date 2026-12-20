@@ -3,3 +3,22 @@
 .diet-icon{display:inline-block;font-size:.9em;vertical-align:baseline}.menu-legend{font-size:.88rem;color:var(--muted);margin-bottom:24px}.menu-legend p{margin:8px 0}.menu-category strong{font-weight:700}
 
 .event-venue{margin-top:9px!important;font-weight:600;color:var(--red)!important;font-size:.88rem}.event-venue span{font-size:1.2rem;margin-right:5px}.venue-location{padding:25px 0}.venue-location+.venue-location{margin-top:22px;padding-top:34px;border-top:1px solid #decbbf}.venue-location h3{color:var(--red)}.venue-address{font-size:.95rem;color:var(--muted)}.venue-location .button-link{margin-top:4px}.venue-location .venue-actions{margin:0;gap:10px}
+
+/* Local apps guide (EN / FR only) */
+.tile[href="apps.html"]{grid-column:1/-1;height:clamp(250px,28vw,360px)}
+.tile[href="apps.html"] img{object-position:center}
+.apps-guide{max-width:1060px;margin:0 auto}
+.apps-category{padding:18px 0 35px;border-bottom:1px solid #dfccbc}
+.apps-category+.apps-category{padding-top:52px}
+.apps-category-header{display:flex;align-items:baseline;gap:18px;margin-bottom:23px}
+.apps-category-index{font-size:.76rem;letter-spacing:.18em;color:var(--gold);font-weight:700}
+.apps-category-header h2{font-size:clamp(1.8rem,3.4vw,2.8rem);margin:0;color:var(--red)}
+.apps-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.app-entry{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:15px;row-gap:8px;align-items:start;padding:20px;background:#fffaf2;border:1px solid #e8d7c8;border-radius:3px}
+.app-entry-monogram{display:grid;place-items:center;width:46px;height:46px;background:#f1dfcd;color:var(--red);border:1px solid #dfc9b3;border-radius:10px;font-weight:700;font-family:Georgia,serif;font-size:1.4rem}
+.app-entry-copy h3{font-family:'DM Sans',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.35;margin:0 0 6px}
+.app-entry-copy p{color:var(--muted);font-size:.88rem;line-height:1.55;margin:0}
+.app-store-link{grid-column:2;justify-self:start;font-size:.8rem;font-weight:700;color:var(--red);text-decoration:none;padding:3px 0;border-bottom:1px solid currentColor}
+.app-store-link:hover,.app-store-link:focus-visible{color:#5a242c}
+.apps-note{font-size:.84rem;color:var(--muted);margin:30px 0 0}
+@media(max-width:720px){.apps-list{grid-template-columns:1fr}.tile[href="apps.html"]{height:290px}.app-entry{padding:18px}.apps-category+.apps-category{padding-top:36px}}
